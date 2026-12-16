@@ -56,8 +56,8 @@ test('the address that starts with the input completes inline; titles never do',
 });
 
 test('an address opens, words search', () => {
-  for (const u of ['example.com', 'https://x.y', 'localhost:5173', 'a.b.c/d?e', '10.0.0.1:80', '[::1]:5173', '[::1]/a']) assert.ok(looksLikeUrl(u), u);
-  for (const w of ['hello world', 'taskdesk', 'what is 1.5']) assert.ok(!looksLikeUrl(w), w);
+  for (const u of ['example.com', 'https://x.y', 'localhost:5173', 'a.b.c/d?e', '10.0.0.1:80', '[::1]:5173', '[::1]/a', 'localhost:3000?tab=1', 'localhost:5173#/x', 'localhost?a=1', '[::1]:3000?tab=1']) assert.ok(looksLikeUrl(u), u);
+  for (const w of ['hello world', 'taskdesk', 'what is 1.5', 'localhosting', 'localhost:abc']) assert.ok(!looksLikeUrl(w), w);
 });
 
 test('rows: what was typed first, then open tabs, then history without the tabs again', () => {
