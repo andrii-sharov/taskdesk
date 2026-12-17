@@ -148,7 +148,7 @@ private fun shownWhen(at: Long, now: Long = System.currentTimeMillis(), zone: Zo
         days == 0L -> time
         days == 1L -> tr("tomorrow {time}", "time" to time)
         days in 2..6 -> t.format(java.time.format.DateTimeFormatter.ofPattern("EEE", loc)) + " $time"
-        else -> t.format(java.time.format.DateTimeFormatter.ofPattern("d. MMM", loc)) + " $time"
+        else -> t.format(java.time.format.DateTimeFormatter.ofPattern(if (dev.taskdesk.mobile.I18n.lang == dev.taskdesk.mobile.Lang.DE) "d. MMM" else "d MMM", loc)) + " $time"
     }
 }
 
@@ -181,8 +181,9 @@ fun QueuedBar(
     busy: Boolean = true,
     enabled: Boolean,
     onSendNow: () -> Unit,
-    onEdit: (() -> Unit)? = null,
     onCancel: () -> Unit,
+    editing: Boolean = false,
+    onEdit: (() -> Unit)? = null,
 ) {
     val p = LocalPalette.current
     AnimatedVisibility(
@@ -198,11 +199,13 @@ fun QueuedBar(
                 )
             }
             TextButton(onClick = onSendNow, enabled = enabled) { Text(tr("Send now"), style = MaterialTheme.typography.labelMedium) }
-            if (onEdit != null) TextButton(
-                onClick = onEdit,
-                enabled = enabled,
-                modifier = Modifier.semantics { contentDescription = tr("Edit: back into the reply box, out of the queue") },
-            ) { Text(tr("Edit"), style = MaterialTheme.typography.labelMedium) }
+            if (onEdit != null) {
+                TextButton(
+                    onClick = onEdit,
+                    enabled = enabled && !editing,
+                    modifier = Modifier.semantics { contentDescription = tr("Edit: back into the reply box, out of the queue") },
+                ) { Text(tr("Edit"), style = MaterialTheme.typography.labelMedium) }
+            }
             TextButton(onClick = onCancel, enabled = enabled) { Text(tr("Cancel"), style = MaterialTheme.typography.labelMedium) }
         }
     }
